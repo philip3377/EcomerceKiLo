@@ -21,9 +21,36 @@ export default function Navbar() {
           type="button"
           className="theme-toggle-btn"
           onClick={() => dispatch({ type: 'TOGGLE_THEME' })}
-          aria-label="Toggle light and dark mode"
+          aria-label={`Switch to ${isDarkMode ? 'light' : 'dark'} mode`}
+          aria-pressed={isDarkMode}
         >
-          {isDarkMode ? '☀️ Light' : '🌙 Dark'}
+          <span className="theme-toggle-icon" aria-hidden="true">
+            <svg
+              className={`theme-icon theme-icon-sun${isDarkMode ? ' is-visible' : ''}`}
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+            </svg>
+            <svg
+              className={`theme-icon theme-icon-moon${isDarkMode ? '' : ' is-visible'}`}
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z" />
+              <path d="m16.5 4 .5 1.5 1.5.5-1.5.5-.5 1.5L16 6.5l-1.5-.5 1.5-.5.5-1.5Z" />
+            </svg>
+          </span>
+          <span>{isDarkMode ? 'Light mode' : 'Dark mode'}</span>
         </button>
       </div>
     </nav>
