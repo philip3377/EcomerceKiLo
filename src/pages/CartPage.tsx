@@ -50,9 +50,11 @@ export default function CartPage() {
   if (state.cart.length === 0 && !showCheckout) {
     return (
       <div className="page cart-page">
-        <h1>Your Cart is Empty</h1>
-        <p>Start shopping to add items to your cart.</p>
-        <Link to="/" className="btn btn-primary">Browse Products</Link>
+        <div className="state-panel state-panel--empty">
+          <h1>Your Cart is Empty</h1>
+          <p>Start shopping to add items to your cart.</p>
+          <Link to="/" className="btn btn-primary">Browse Products</Link>
+        </div>
       </div>
     );
   }
@@ -61,7 +63,7 @@ export default function CartPage() {
     <div className="page cart-page">
       {!showCheckout ? (
         <>
-          <h1>Shopping Cart</h1>
+          <h1 className="page-heading">Shopping Cart</h1>
           <div className="cart-list">
             {state.cart.map((item) => (
               <CartItemRow
@@ -75,7 +77,7 @@ export default function CartPage() {
           <div className="cart-summary">
             <div className="cart-total">
               <span>Total:</span>
-              <strong>{formatCurrency(total)}</strong>
+              <strong className="money">{formatCurrency(total)}</strong>
             </div>
             <div className="cart-actions">
               <button className="btn btn-secondary" onClick={() => dispatch({ type: 'CLEAR_CART' })}>Clear Cart</button>
@@ -86,7 +88,7 @@ export default function CartPage() {
       ) : (
         <>
           <button className="btn btn-back" onClick={() => setShowCheckout(false)}>← Back to Cart</button>
-          <CheckoutForm onSubmit={handleOrder} total={total} submitting={submitting} />
+          <CheckoutForm onSubmit={handleOrder} total={total} items={state.cart} submitting={submitting} />
         </>
       )}
     </div>

@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Link } from 'react-router-dom';
 import { useEffect } from 'react';
 import Navbar from './components/Navbar';
 import ErrorNotification from './components/ErrorNotification';
@@ -8,6 +8,16 @@ import OrderConfirmationPage from './pages/OrderConfirmationPage';
 import OrdersPage from './pages/OrdersPage';
 import { useAppContext } from './context/AppContext';
 import './App.css';
+
+function NotFound() {
+  return (
+    <div className="page not-found state-panel state-panel--empty">
+      <h1>Page not found</h1>
+      <p>The page you are looking for does not exist or may have moved.</p>
+      <Link to="/" className="btn btn-primary">Go Shopping</Link>
+    </div>
+  );
+}
 
 function App() {
   const { state } = useAppContext();
@@ -19,14 +29,16 @@ function App() {
 
   return (
     <div className="app">
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <ErrorNotification />
       <Navbar />
-      <main className="main-content">
+      <main className="main-content" id="main-content" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/cart" element={<CartPage />} />
           <Route path="/order-confirmation" element={<OrderConfirmationPage />} />
           <Route path="/orders" element={<OrdersPage />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <footer className="footer">

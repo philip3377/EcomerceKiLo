@@ -1,22 +1,43 @@
-import { Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import { useAppContext } from '../context/AppContext';
+
+function navLinkClass({ isActive }: { isActive: boolean }) {
+  return isActive ? 'navbar-link navbar-link-active' : 'navbar-link';
+}
 
 export default function Navbar() {
   const { state, dispatch } = useAppContext();
   const itemCount = state.cart.reduce((sum, item) => sum + item.quantity, 0);
   const isDarkMode = state.theme === 'dark';
+  const cartStatus =
+    itemCount === 0
+      ? 'Cart is empty'
+      : `${itemCount} ${itemCount === 1 ? 'item' : 'items'} in cart`;
 
   return (
     <nav className="navbar">
-      <div className="navbar-brand">
-        <Link to="/">ShopEase</Link>
-      </div>
-      <div className="navbar-links">
-        <Link to="/">Products</Link>
-        <Link to="/cart" className="cart-link">
-          Cart {itemCount > 0 && <span className="cart-badge">{itemCount}</span>}
-        </Link>
-        {state.orders.length > 0 && <Link to="/orders">Orders</Link>}
+      <div className="navbar-inner">
+        <div className="navbar-brand">
+          <NavLink to="/" end className={navLinkClass}>
+            ShopEase
+          </NavLink>
+        </div>
+        <div className="navbar-links">
+          <NavLink to="/" end className={navLinkClass}>
+            Products
+          </NavLink>
+          <NavLink to="/cart" className={navLinkClass}>
+            Cart
+            {itemCount > 0 && (
+              <span className="cart-badge" aria-hidden="true">
+                {itemCount}
+              </span>
+            )}
+          </NavLink>
+          <NavLink to="/orders" className={navLinkClass}>
+            Orders
+          </NavLink>
+        </div>
         <button
           type="button"
           className="theme-toggle-btn"
@@ -50,8 +71,13 @@ export default function Navbar() {
               <path d="m16.5 4 .5 1.5 1.5.5-1.5.5-.5 1.5L16 6.5l-1.5-.5 1.5-.5.5-1.5Z" />
             </svg>
           </span>
-          <span>{isDarkMode ? 'Light mode' : 'Dark mode'}</span>
+          <span className="theme-toggle-text">
+            {isDarkMode ? 'Light mode' : 'Dark mode'}
+          </span>
         </button>
+        <p className="visually-hidden" role="status">
+          {cartStatus}
+        </p>
       </div>
     </nav>
   );
